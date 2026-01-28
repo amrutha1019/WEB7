@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: white;
+            margin-left: 20px;
+        }
+
+        input {
+            width: 400px;
+            padding: 5px;
+        }
+
+        input[type=radio],
+        input[type=checkbox] {
+            width: auto;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Name:<br>
+    <input type="text" id="name"><br>
+    <div class="error" id="nameErr"></div>
+
+    Email:<br>
+    <input type="text" id="email"><br>
+    <div class="error" id="emailErr"></div>
+
+    Password:<br>
+    <input type="password" id="password"><br>
+    <div class="error" id="passErr"></div>
+
+    Confirm Password:<br>
+    <input type="password" id="confirmPassword"><br>
+    <div class="error" id="confirmErr"></div>
+
+    Mobile Number:<br>
+    <input type="text" id="mobile"><br>
+    <div class="error" id="mobileErr"></div>
+
+    Gender:<br>
+    <input type="radio" name="gender"> Male<br>
+    <input type="radio" name="gender"> Female<br>
+    <div class="error" id="genderErr"></div>
+
+    <br>
+    <input type="checkbox" id="terms">
+    I accept the Terms & Conditions<br>
+    <div class="error" id="termsErr"></div>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+function validateForm() {
+
+    var valid = true;
+
+    document.getElementById("nameErr").innerHTML = "";
+    document.getElementById("emailErr").innerHTML = "";
+    document.getElementById("passErr").innerHTML = "";
+    document.getElementById("confirmErr").innerHTML = "";
+    document.getElementById("mobileErr").innerHTML = "";
+    document.getElementById("genderErr").innerHTML = "";
+    document.getElementById("termsErr").innerHTML = "";
+
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var confirmPassword = document.getElementById("confirmPassword").value;
+    var mobile = document.getElementById("mobile").value;
+    var gender = document.querySelector('input[name="gender"]:checked');
+    var terms = document.getElementById("terms").checked;
+
+    if (name == "") {
+        document.getElementById("nameErr").innerHTML = "Name is required";
+        valid = false;
+    }
+
+    
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if (email == "") {
+    document.getElementById("emailErr").innerHTML = "Email is required";
+    valid = false;
+}
+else if (!email.match(emailPattern)) {
+    document.getElementById("emailErr").innerHTML = "Enter valid email address";
+    valid = false;
+}
+
+
+    if (password.length < 8) {
+        document.getElementById("passErr").innerHTML = "Password must be at least 8 characters";
+        valid = false;
+    }
+
+    if (password != confirmPassword) {
+        document.getElementById("confirmErr").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    if (!mobile.match(/^[0-9]{10}$/)) {
+        document.getElementById("mobileErr").innerHTML = "Enter 10 digit mobile number";
+        valid = false;
+    }
+
+    if (gender == null) {
+        document.getElementById("genderErr").innerHTML = "Select gender";
+        valid = false;
+    }
+
+    if (!terms) {
+        document.getElementById("termsErr").innerHTML = "Accept terms and conditions";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Form submitted successfully");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
